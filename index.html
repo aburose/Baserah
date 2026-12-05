@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بصيرة | مقياس التوازن النفسي والمرونة العاطفية</title>
+    
+    <!-- استيراد خطوط Google Fonts العربية الاحترافية: Cairo & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- مكتبة Lucide Icons للأيقونات العصرية -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- مكتبة Chart.js للرسوم البيانية التفاعلية في صفحة النتائج -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- إعدادات Tailwind المخصصة لدعم الوضع الليلي والنهاري بدرجات الأسود والرمادي -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f9fafb',
+                            100: '#f3f4f6',
+                            200: '#e5e7eb',
+                            300: '#d1d5db',
+                            400: '#9ca3af',
+                            500: '#4b5563',
+                            600: '#27272a',
+                            700: '#18181b',
+                            800: '#111111',
+                            900: '#09090b',
+                        },
+                        gold: {
+                            400: '#d4d4d8',
+                            500: '#71717a',
+                            600: '#3f3f46',
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(16px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* تنسيقات أساسية وتنعيم الانتقالات بين الوضع الليلي والنهاري */
+        body {
+            font-family: 'Tajawal', sans-serif;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        /* تأثير الزجاج المصنفر (Glassmorphism) مع لمعان علوي خفيف */
+        .glass-card {
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.7);
+        }
+        .dark .glass-card {
+            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+        }
+
+        /* خلفية شبكية أحادية اللون تضفي عمقاً بصرياً راقياً */
+        .ambient-grid {
+            background-image: radial-gradient(rgba(24, 24, 27, 0.12) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        .dark .ambient-grid {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+        }
+
+        /* استجابة لمسية بصرية لبطاقات الخيارات */
+        .option-card {
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.22s ease;
+        }
+        .option-card:hover {
+            transform: translateY(-2px);
+        }
+        .option-card:active {
+            transform: scale(0.985);
+        }
+
+        /* شارة اختصار لوحة المفاتيح */
+        .kbd-badge {
+            font-family: 'Cairo', sans-serif;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* تنسيق حلقة التقدم الدائرية في صفحة النتيجة */
+        .score-ring-circle {
+            transition: stroke-dashoffset 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+
+        /* شريط تمرير مخصص أنيق بدرجات الرمادي */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(113, 113, 122, 0.35);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(63, 63, 70, 0.65);
+        }
+
+        /* تنسيقات مخصصة للطباعة (Print / PDF Export) */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #09090b !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-shadow-none {
+                box-shadow: none !important;
+                border: 1px solid #d4d4d8 !important;
+            }
+            .print-break-inside-avoid {
+                break-inside: avoid;
+            }
+            .dimension-details-panel {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-zinc-100 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 selection:bg-zinc-900 selection:text-white dark:selection:bg-white dark:selection:text-zinc-950 relative overflow-x-hidden ambient-grid">
+
+    <!-- خلفية جمالية هادئة بأشكال ضبابية ناعمة بدرجات الرمادي والفحمي -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 no-print" aria-hidden="true">
+        <div class="absolute -top-36 -right-36 w-[28rem] h-[28rem] rounded-full bg-gradient-to-br from-zinc-300/45 to-neutral-200/35 dark:from-zinc-700/20 dark:to-neutral-800/15 blur-3xl animate-pulse-slow"></div>
+        <div class="absolute top-1/2 -left-36 w-96 h-96 rounded-full bg-gradient-to-tr from-neutral-300/35 to-zinc-200/35 dark:from-neutral-800/20 dark:to-zinc-800/15 blur-3xl"></div>
+        <div class="absolute -bottom-36 right-1/4 w-[26rem] h-[26rem] rounded-full bg-gradient-to-tl from-zinc-400/25 to-neutral-300/20 dark:from-zinc-600/15 dark:to-neutral-900/20 blur-3xl"></div>
+    </div>
+
+    <!-- الشريط العلوي (Header) -->
+    <header class="sticky top-0 z-40 w-full border-b border-zinc-200/90 dark:border-zinc-800/90 bg-white/85 dark:bg-zinc-900/85 glass-card transition-colors duration-300 no-print">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+            <!-- الشعار واسم المنصة -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="confirmResetIfActive()">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-zinc-900 to-zinc-700 dark:from-white dark:to-zinc-300 flex items-center justify-center text-white dark:text-zinc-950 shadow-lg shadow-zinc-900/15 dark:shadow-black/40">
+                    <i data-lucide="brain-circuit" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <span class="font-heading font-extrabold text-xl sm:text-2xl tracking-tight bg-gradient-to-l from-zinc-950 to-zinc-600 dark:from-white dark:to-zinc-400 bg-clip-text text-transparent">بصيرة</span>
+                    <span class="hidden sm:inline-block text-xs text-zinc-500 dark:text-zinc-400 mr-2 border-r border-zinc-300 dark:border-zinc-700 pr-2">مختبر التوازن النفسي</span>
+                </div>
+            </div>
+
+            <!-- أدوات التحكم العلوية (مؤشر التقدم المصغر + زر تبديل الوضع الليلي/النهاري) -->
+            <div class="flex items-center gap-2 sm:gap-4">
+                <div id="header-status-pill" class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-300/80 dark:border-zinc-700/80 text-zinc-700 dark:text-zinc-300 text-xs font-medium">
+                    <span class="w-2 h-2 rounded-full bg-zinc-900 dark:bg-zinc-200 animate-ping"></span>
+                    <span>تقييم علمي مبسط</span>
+                </div>
+
+                <!-- زر تبديل الوضع الليلي والنهاري -->
+                <button id="theme-toggle" type="button" aria-label="تبديل المظهر الليلي والنهاري"
+                    class="group relative flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-zinc-100 hover:bg-zinc-200/80 dark:bg-zinc-800 dark:hover:bg-zinc-700/80 text-zinc-800 dark:text-zinc-200 border border-zinc-300/80 dark:border-zinc-700 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-zinc-500">
+                    <i data-lucide="sun" class="w-5 h-5 text-zinc-200 hidden dark:block transition-transform duration-300 group-hover:rotate-45"></i>
+                    <i data-lucide="moon" class="w-5 h-5 text-zinc-800 block dark:hidden transition-transform duration-300 group-hover:-rotate-12"></i>
+                    <span id="theme-label" class="text-xs sm:text-sm font-semibold">الوضع الليلي</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي للتطبيق -->
+    <main class="relative z-10 flex-grow flex items-center justify-center px-4 sm:px-6 py-8 sm:py-12">
+        <div class="w-full max-w-4xl">
+
+            <!-- ========================================================= -->
+            <!-- 1. شاشة الترحيب والبدء (Welcome Screen)                    -->
+            <!-- ========================================================= -->
+            <section id="welcome-screen" class="animate-fade-in-up">
+                <div class="bg-white/90 dark:bg-zinc-900/90 glass-card rounded-3xl p-6 sm:p-10 md:p-12 shadow-xl shadow-zinc-300/50 dark:shadow-black/50 border border-zinc-200/90 dark:border-zinc-800">
+                    
+                    <div class="flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
+                        <!-- الجانب النصي التعريفي -->
+                        <div class="flex-1 text-center lg:text-right">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 text-xs sm:text-sm font-semibold mb-5 border border-zinc-300/80 dark:border-zinc-700">
+                                <i data-lucide="sparkles" class="w-4 h-4 text-zinc-700 dark:text-zinc-300"></i>
+                                <span>اكتشف خريطتك النفسية الداخلية</span>
+                            </div>
+
+                            <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-zinc-950 dark:text-white leading-tight mb-4">
+                                مقياس <span class="underline decoration-zinc-400 dark:decoration-zinc-600 underline-offset-8 text-zinc-800 dark:text-zinc-200">التوازن النفسي</span> والمرونة العاطفية
+                            </h1>
+
+                            <p class="text-zinc-600 dark:text-zinc-300 text-base sm:text-lg leading-relaxed mb-6">
+                                رحلة قصيرة ومصممة بعناية لمساعدتك على فهم مستوى استقرارك الداخلي، وكيفية تعاملك مع ضغوط الحياة اليومية، ومدى وعيك بمشاعرك وعلاقاتك.
+                            </p>
+
+                            <!-- بطاقات المعلومات السريعة -->
+                            <div class="grid grid-cols-3 gap-2.5 sm:gap-4 mb-8">
+                                <div class="p-3 sm:p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200/80 dark:border-zinc-700/70 text-center">
+                                    <i data-lucide="clock" class="w-5 h-5 mx-auto mb-1.5 text-zinc-800 dark:text-zinc-200"></i>
+                                    <div class="font-heading font-bold text-sm sm:text-base text-zinc-900 dark:text-zinc-100">3 دقائق</div>
+                                    <div class="text-[11px] sm:text-xs text-zinc-500 dark:text-zinc-400">الوقت المقدر</div>
+                                </div>
+                                <div class="p-3 sm:p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200/80 dark:border-zinc-700/70 text-center">
+                                    <i data-lucide="list-checks" class="w-5 h-5 mx-auto mb-1.5 text-zinc-800 dark:text-zinc-200"></i>
+                                    <div class="font-heading font-bold text-sm sm:text-base text-zinc-900 dark:text-zinc-100">12 سؤالاً</div>
+                                    <div class="text-[11px] sm:text-xs text-zinc-500 dark:text-zinc-400">4 محاور نفسية</div>
+                                </div>
+                                <div class="p-3 sm:p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200/80 dark:border-zinc-700/70 text-center">
+                                    <i data-lucide="shield-check" class="w-5 h-5 mx-auto mb-1.5 text-zinc-800 dark:text-zinc-200"></i>
+                                    <div class="font-heading font-bold text-sm sm:text-base text-zinc-900 dark:text-zinc-100">خصوصية تامة</div>
+                                    <div class="text-[11px] sm:text-xs text-zinc-500 dark:text-zinc-400">لا تُحفظ بياناتك</div>
+                                </div>
+                            </div>
+
+                            <!-- حقل إدخال الاسم الاختياري + زر البدء -->
+                            <div class="space-y-4 max-w-md mx-auto lg:mx-0">
+                                <div>
+                                    <label for="user-name-input" class="block text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5 text-right">
+                                        الاسم أو اللقب <span class="text-xs font-normal text-zinc-400">(اختياري لتخصيص تقريرك النهائي)</span>
+                                    </label>
+                                    <div class="relative">
+                                        <input type="text" id="user-name-input" maxlength="35" placeholder="مثال: سارة، أحمد..."
+                                            class="w-full px-4 py-3.5 pl-10 rounded-2xl bg-zinc-50 dark:bg-zinc-800/90 border border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-700 dark:focus:ring-zinc-300 focus:border-transparent transition-all">
+                                        <i data-lucide="user" class="w-5 h-5 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                                    </div>
+                                </div>
+
+                                <button id="start-quiz-btn" type="button"
+                                    class="w-full py-4 px-6 rounded-2xl bg-gradient-to-l from-zinc-900 to-zinc-700 hover:from-zinc-800 hover:to-zinc-600 dark:from-white dark:to-zinc-200 dark:hover:from-zinc-100 dark:hover:to-zinc-300 active:scale-[0.99] text-white dark:text-zinc-950 font-heading font-bold text-base sm:text-lg shadow-lg shadow-zinc-900/20 dark:shadow-black/40 flex items-center justify-center gap-3 transition-all duration-200 cursor-pointer">
+                                    <span>ابدأ الاختبار النفسي الآن</span>
+                                    <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- رسم توضيحي هندسي عصري للمحاور الأربعة -->
+                        <div class="w-full max-w-xs sm:max-w-sm flex-shrink-0">
+                            <div class="relative p-6 rounded-3xl bg-gradient-to-br from-zinc-50 via-white to-zinc-100/90 dark:from-zinc-800/90 dark:via-zinc-900 dark:to-zinc-950 border border-zinc-200/80 dark:border-zinc-700/80 shadow-inner">
+                                <div class="text-center mb-4">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">أبعاد التقييم الشامل</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div class="p-3.5 rounded-2xl bg-white dark:bg-zinc-800 shadow-sm border border-zinc-200/70 dark:border-zinc-700/70 flex flex-col items-center text-center">
+                                        <div class="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-zinc-700/80 text-zinc-900 dark:text-zinc-100 flex items-center justify-center mb-2">
+                                            <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+                                        </div>
+                                        <span class="font-heading font-bold text-xs sm:text-sm text-zinc-800 dark:text-zinc-100">المرونة العاطفية</span>
+                                    </div>
+                                    <div class="p-3.5 rounded-2xl bg-white dark:bg-zinc-800 shadow-sm border border-zinc-200/70 dark:border-zinc-700/70 flex flex-col items-center text-center">
+                                        <div class="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-zinc-700/80 text-zinc-900 dark:text-zinc-100 flex items-center justify-center mb-2">
+                                            <i data-lucide="wind" class="w-5 h-5"></i>
+                                        </div>
+                                        <span class="font-heading font-bold text-xs sm:text-sm text-zinc-800 dark:text-zinc-100">إدارة الضغوط</span>
+                                    </div>
+                                    <div class="p-3.5 rounded-2xl bg-white dark:bg-zinc-800 shadow-sm border border-zinc-200/70 dark:border-zinc-700/70 flex flex-col items-center text-center">
+                                        <div class="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-zinc-700/80 text-zinc-900 dark:text-zinc-100 flex items-center justify-center mb-2">
+                                            <i data-lucide="compass" class="w-5 h-5"></i>
+                                        </div>
+                                        <span class="font-heading font-bold text-xs sm:text-sm text-zinc-800 dark:text-zinc-100">الوعي الذاتي</span>
+                                    </div>
+                                    <div class="p-3.5 rounded-2xl bg-white dark:bg-zinc-800 shadow-sm border border-zinc-200/70 dark:border-zinc-700/70 flex flex-col items-center text-center">
+                                        <div class="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-zinc-700/80 text-zinc-900 dark:text-zinc-100 flex items-center justify-center mb-2">
+                                            <i data-lucide="users" class="w-5 h-5"></i>
+                                        </div>
+                                        <span class="font-heading font-bold text-xs sm:text-sm text-zinc-800 dark:text-zinc-100">التناغم الاجتماعي</span>
+                                    </div>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-zinc-200/80 dark:border-zinc-700/80 text-center">
+                                    <p class="text-xs text-zinc-500 dark:text-zinc-400">أجب بعفوية وصدق؛ لا توجد إجابة صحيحة أو خاطئة.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- 2. شاشة الأسئلة التفاعلية (Quiz Screen)                   -->
+            <!-- ========================================================= -->
+            <section id="quiz-screen" class="hidden">
+                <div class="bg-white/95 dark:bg-zinc-900/95 glass-card rounded-3xl p-5 sm:p-8 md:p-10 shadow-xl shadow-zinc-300/50 dark:shadow-black/50 border border-zinc-200/90 dark:border-zinc-800">
+                    
+                    <!-- رأس بطاقة الاختبار: شريط التقدم والمحور الحالي -->
+                    <div class="mb-6 sm:mb-8">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span id="question-category-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 border border-zinc-300/80 dark:border-zinc-700">
+                                <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                                <span id="category-name">المرونة العاطفية</span>
+                            </span>
+                            
+                            <div class="flex items-center gap-3 text-sm font-semibold text-zinc-600 dark:text-zinc-300">
+                                <span>السؤال <strong id="current-q-num" class="text-zinc-950 dark:text-white font-heading text-base">1</strong> من <span id="total-q-num">12</span></span>
+                                <span class="text-zinc-300 dark:text-zinc-700">|</span>
+                                <span id="progress-percentage" class="text-zinc-900 dark:text-zinc-200 font-heading">8%</span>
+                            </div>
+                        </div>
+
+                        <!-- شريط التقدم الانسيابي -->
+                        <div class="w-full h-2.5 bg-zinc-100 dark:bg-zinc-800 rounded-full overflow-hidden p-0.5 border border-zinc-200/70 dark:border-zinc-700/70">
+                            <div id="progress-bar-fill" class="h-full bg-gradient-to-l from-zinc-900 to-zinc-600 dark:from-white dark:to-zinc-400 rounded-full transition-all duration-500 ease-out" style="width: 8.33%"></div>
+                        </div>
+                    </div>
+
+                    <!-- حاوية السؤال والخيارات مع حركة انتقالية -->
+                    <div id="question-container" class="transition-all duration-300">
+                        <h2 id="question-text" class="text-xl sm:text-2xl md:text-[26px] font-heading font-bold text-zinc-950 dark:text-white leading-relaxed mb-5 sm:mb-6 min-h-[4rem] flex items-center">
+                            <!-- يتم حقن نص السؤال هنا عبر JavaScript -->
+                        </h2>
+
+                        <!-- مقياس ليكرت الخماسي (5-Point Likert Scale) -->
+                        <div id="options-list" class="space-y-3" role="radiogroup" aria-labelledby="question-text">
+                            <!-- يتم توليد الخيارات الخمسة ديناميكياً -->
+                        </div>
+
+                        <!-- تلميح اختصارات لوحة المفاتيح على الشاشات الكبيرة -->
+                        <div class="hidden md:flex items-center justify-end gap-4 mt-4 text-xs text-zinc-400 dark:text-zinc-500">
+                            <span class="flex items-center gap-1.5">
+                                <kbd class="kbd-badge px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 font-bold">1 - 5</kbd>
+                                <span>للاختيار السريع</span>
+                            </span>
+                            <span class="flex items-center gap-1.5">
+                                <kbd class="kbd-badge px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 font-bold">← / →</kbd>
+                                <span>للتنقل بين الأسئلة</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- أزرار التنقل السفلية (السابق / التالي أو عرض النتيجة) -->
+                    <div class="mt-8 pt-6 border-t border-zinc-200/80 dark:border-zinc-800 flex items-center justify-between gap-4">
+                        <button id="prev-btn" type="button"
+                            class="px-5 py-3 rounded-2xl border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-40 disabled:pointer-events-none font-heading font-semibold text-sm sm:text-base flex items-center gap-2 transition-all cursor-pointer">
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            <span>السابق</span>
+                        </button>
+
+                        <div class="hidden sm:flex items-center gap-1.5" id="dots-indicator">
+                            <!-- نقاط صغيرة توضح الأسئلة المجاب عليها -->
+                        </div>
+
+                        <button id="next-btn" type="button" disabled
+                            class="px-6 py-3 rounded-2xl bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 disabled:bg-zinc-200 dark:disabled:bg-zinc-800 disabled:text-zinc-400 dark:disabled:text-zinc-600 text-white dark:text-zinc-950 font-heading font-bold text-sm sm:text-base flex items-center gap-2 shadow-md shadow-zinc-900/15 disabled:shadow-none transition-all cursor-pointer">
+                            <span id="next-btn-text">التالي</span>
+                            <i id="next-btn-icon" data-lucide="arrow-left" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- 3. شاشة معالجة وتحليل النتائج (Analyzing Loader)          -->
+            <!-- ========================================================= -->
+            <section id="analyzing-screen" class="hidden text-center py-12 sm:py-16">
+                <div class="bg-white/95 dark:bg-zinc-900/95 glass-card rounded-3xl p-8 sm:p-10 max-w-md mx-auto shadow-2xl border border-zinc-200/90 dark:border-zinc-800 animate-fade-in-up">
+                    <div class="relative w-20 h-20 mx-auto mb-6">
+                        <div class="absolute inset-0 rounded-full border-4 border-zinc-200 dark:border-zinc-800"></div>
+                        <div class="absolute inset-0 rounded-full border-4 border-zinc-900 dark:border-white border-t-transparent animate-spin"></div>
+                        <div class="absolute inset-0 flex items-center justify-center text-zinc-900 dark:text-white">
+                            <i data-lucide="sparkles" class="w-8 h-8 animate-pulse"></i>
+                        </div>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl sm:text-2xl text-zinc-950 dark:text-white mb-2">جاري تحليل استجاباتك...</h3>
+                    <p id="analyzing-step-text" class="text-sm text-zinc-500 dark:text-zinc-400 mb-6">حساب درجات المحاور النفسية الأربعة</p>
+
+                    <!-- خطوات التحليل المرئية -->
+                    <div class="space-y-2.5 text-right text-xs sm:text-sm">
+                        <div id="step-1" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-800/80 text-zinc-900 dark:text-zinc-100 font-semibold transition-all">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 flex-shrink-0"></i>
+                            <span>موازنة الاستجابات وحساب الدرجات</span>
+                        </div>
+                        <div id="step-2" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-zinc-100/70 dark:bg-zinc-800/50 text-zinc-500 dark:text-zinc-400 transition-all">
+                            <i data-lucide="loader-2" class="w-4 h-4 flex-shrink-0 animate-spin"></i>
+                            <span>تحديد النمط النفسي وبصمة المحاور</span>
+                        </div>
+                        <div id="step-3" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-zinc-100/70 dark:bg-zinc-800/50 text-zinc-500 dark:text-zinc-400 transition-all">
+                            <i data-lucide="circle-dashed" class="w-4 h-4 flex-shrink-0"></i>
+                            <span>صياغة خطة العمل والتوصيات المخصصة</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- 4. لوحة النتائج التفاعلية الاحترافية (Results Dashboard)   -->
+            <!-- ========================================================= -->
+            <section id="result-screen" class="hidden space-y-6 animate-fade-in-up">
+                
+                <!-- البطاقة الرئيسية للنتيجة والنمط النفسي -->
+                <div class="bg-white/95 dark:bg-zinc-900/95 glass-card rounded-3xl p-6 sm:p-10 shadow-xl shadow-zinc-300/50 dark:shadow-black/50 border border-zinc-200/90 dark:border-zinc-800 print-shadow-none">
+                    
+                    <!-- ترويسة التقرير: التحية الشخصية والتاريخ -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-zinc-200/80 dark:border-zinc-800">
+                        <div>
+                            <div class="inline-flex items-center gap-2 text-xs font-bold text-zinc-600 dark:text-zinc-400 mb-1">
+                                <i data-lucide="file-check-2" class="w-4 h-4"></i>
+                                <span>تقرير التوازن النفسي الشامل</span>
+                            </div>
+                            <h2 id="result-greeting" class="font-heading font-extrabold text-2xl sm:text-3xl text-zinc-950 dark:text-white">
+                                مرحباً، إليك نتائج تقييمك
+                            </h2>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800/90 px-4 py-2 rounded-2xl self-start sm:self-center border border-zinc-200/70 dark:border-zinc-700/70">
+                            <i data-lucide="calendar" class="w-4 h-4 text-zinc-700 dark:text-zinc-300"></i>
+                            <span id="result-date">--/--/----</span>
+                        </div>
+                    </div>
+
+                    <!-- المؤشر الدائري العام + وصف النمط النفسي -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        
+                        <!-- الحلقة الدائرية للدرجة الكلية (SVG Circular Gauge) -->
+                        <div class="lg:col-span-5 flex flex-col items-center justify-center p-6 rounded-3xl bg-gradient-to-b from-zinc-50 to-zinc-100/80 dark:from-zinc-800/70 dark:to-zinc-900/70 border border-zinc-200/80 dark:border-zinc-700/80">
+                            <div class="relative w-44 h-44 sm:w-48 sm:h-48 flex items-center justify-center">
+                                <svg class="w-full h-full" viewBox="0 0 120 120">
+                                    <!-- خلفية الحلقة -->
+                                    <circle cx="60" cy="60" r="52" fill="none" stroke-width="10"
+                                        class="stroke-zinc-200 dark:stroke-zinc-700"></circle>
+                                    <!-- شريط النسبة المتحرك -->
+                                    <circle id="score-ring-progress" cx="60" cy="60" r="52" fill="none" stroke-width="10"
+                                        stroke-linecap="round"
+                                        stroke-dasharray="326.72"
+                                        stroke-dashoffset="326.72"
+                                        class="score-ring-circle stroke-zinc-900 dark:stroke-white"></circle>
+                                </svg>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                                    <span class="text-xs font-semibold text-zinc-500 dark:text-zinc-400">مؤشر التوازن</span>
+                                    <div class="font-heading font-extrabold text-4xl sm:text-5xl text-zinc-950 dark:text-white my-0.5">
+                                        <span id="overall-score-value">0</span><span class="text-xl text-zinc-600 dark:text-zinc-400">%</span>
+                                    </div>
+                                    <span id="overall-level-tag" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-zinc-200/90 dark:bg-zinc-700 text-zinc-800 dark:text-zinc-200">
+                                        مستوى متقدم
+                                    </span>
+                                </div>
+                            </div>
+                            <p class="text-xs text-center text-zinc-500 dark:text-zinc-400 mt-4">
+                                يعكس هذا المؤشر متوسط تناغمك عبر المحاور النفسية الأربعة
+                            </p>
+                        </div>
+
+                        <!-- تفاصيل النمط النفسي (Archetype) -->
+                        <div class="lg:col-span-7 space-y-4">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800 border border-zinc-300/80 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 text-xs sm:text-sm font-bold">
+                                <i data-lucide="award" class="w-4 h-4"></i>
+                                <span>النمط النفسي السائد لديك</span>
+                            </div>
+
+                            <h3 id="archetype-title" class="font-heading font-extrabold text-2xl sm:text-3xl text-zinc-950 dark:text-white">
+                                الشخصية المتزنة والمرنة
+                            </h3>
+
+                            <p id="archetype-description" class="text-zinc-600 dark:text-zinc-300 text-base sm:text-lg leading-relaxed">
+                                <!-- وصف تفصيلي للنمط -->
+                            </p>
+
+                            <!-- أبرز سمة وأولوية التطوير -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                                <div class="p-3.5 rounded-2xl bg-zinc-50 dark:bg-zinc-800/75 border border-zinc-200/80 dark:border-zinc-700/80 flex items-start gap-3">
+                                    <div class="p-2 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 mt-0.5">
+                                        <i data-lucide="trending-up" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-zinc-500 dark:text-zinc-400 font-semibold">أعلى محور قوة</div>
+                                        <div id="top-dimension-name" class="font-heading font-bold text-sm sm:text-base text-zinc-950 dark:text-white">--</div>
+                                    </div>
+                                </div>
+
+                                <div class="p-3.5 rounded-2xl bg-zinc-50 dark:bg-zinc-800/75 border border-zinc-200/80 dark:border-zinc-700/80 flex items-start gap-3">
+                                    <div class="p-2 rounded-xl bg-zinc-200 dark:bg-zinc-700 text-zinc-800 dark:text-zinc-200 mt-0.5">
+                                        <i data-lucide="sprout" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-zinc-500 dark:text-zinc-400 font-semibold">مساحة للنمو</div>
+                                        <div id="growth-dimension-name" class="font-heading font-bold text-sm sm:text-base text-zinc-950 dark:text-white">--</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قسم التحليل البصري للمحاور الأربعة (Chart + Progress Bars) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 print-break-inside-avoid">
+                    
+                    <!-- الرسم البياني الراداري التفاعلي (Radar Chart) -->
+                    <div class="lg:col-span-5 bg-white/95 dark:bg-zinc-900/95 glass-card rounded-3xl p-6 shadow-lg border border-zinc-200/90 dark:border-zinc-800 flex flex-col justify-between print-shadow-none">
+                        <div>
+                            <h3 class="font-heading font-bold text-lg text-zinc-950 dark:text-white mb-1 flex items-center gap-2">
+                                <i data-lucide="radar" class="w-5 h-5 text-zinc-800 dark:text-zinc-200"></i>
+                                <span>البصمة النفسية الرباعية</span>
+                            </h3>
+                            <p class="text-xs text-zinc-500 dark:text-zinc-400 mb-4">تمثيل بصري لتوازن أبعادك النفسية</p>
+                        </div>
+                        <div class="relative w-full h-64 flex items-center justify-center">
+                            <canvas id="dimensions-radar-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- أشرطة التقدم التفصيلية لكل محور -->
+                    <div class="lg:col-span-7 bg-white/95 dark:bg-zinc-900/95 glass-card rounded-3xl p-6 shadow-lg border border-zinc-200/90 dark:border-zinc-800 print-shadow-none">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                            <div>
+                                <h3 class="font-heading font-bold text-lg text-zinc-950 dark:text-white mb-0.5 flex items-center gap-2">
+                                    <i data-lucide="bar-chart-3" class="w-5 h-5 text-zinc-800 dark:text-zinc-200"></i>
+                                    <span>تفصيل الدرجات حسب المحور</span>
+                                </h3>
+                                <p class="text-xs text-zinc-500 dark:text-zinc-400">انقر على أي محور لاستعراض تحليل مفصل ونصيحة مركزة</p>
+                            </div>
+                        </div>
+
+                        <div id="dimensions-breakdown-list" class="space-y-4">
+                            <!-- يتم توليد بطاقات المحاور الأربعة التفاعلية هنا -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قسم التحليل العميق: نقاط القوة، فرص التطوير، وخطة العمل الزمنية -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 print-break-inside-avoid">
+                    <!-- نقاط القوة لديك -->
+                    <div class="bg-white/95 dark:bg-zinc-900/95 glass-card rounded-3xl p-6 sm:p-7 shadow-lg border border-zinc-200/90 dark:border-zinc-800 print-shadow-none">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-2xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 flex items-center justify-center">
+                                <i data-lucide="shield-plus" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-lg sm:text-xl text-zinc-950 dark:text-white">نقاط القوة لديك</h3>
+                        </div>
+                        <ul id="strengths-list" class="space-y-3 text-sm sm:text-base text-zinc-600 dark:text-zinc-300">
+                            <!-- عناصر ديناميكية -->
+                        </ul>
+                    </div>
+
+                    <!-- فرص التطوير والنمو -->
+                    <div class="bg-white/95 dark:bg-zinc-900/95 glass-card rounded-3xl p-6 sm:p-7 shadow-lg border border-zinc-200/90 dark:border-zinc-800 print-shadow-none">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-2xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-300/80 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 flex items-center justify-center">
+                                <i data-lucide="lightbulb" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-lg sm:text-xl text-zinc-950 dark:text-white">فرص التطوير والنمو</h3>
+                        </div>
+                        <ul id="growth-list" class="space-y-3 text-sm sm:text-base text-zinc-600 dark:text-zinc-300">
+                            <!-- عناصر ديناميكية -->
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- خطة العمل العملية المقسمة حسب الزمن والأولوية -->
+                <div class="bg-gradient-to-l from-zinc-100/90 via-white to-zinc-50/90 dark:from-zinc-800/80 dark:via-zinc-900 dark:to-zinc-950 glass-card rounded-3xl p-6 sm:p-8 shadow-lg border border-zinc-200/90 dark:border-zinc-800 print-shadow-none print-break-inside-avoid">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 flex items-center justify-center shadow-md shadow-zinc-900/15">
+                                <i data-lucide="calendar-check-2" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-bold text-lg sm:text-xl text-zinc-950 dark:text-white">خطة عمل عملية مقترحة</h3>
+                                <p class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">خطوات متدرجة زمنياً ومخصصة بناءً على تحليل إجاباتك</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="recommendations-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- 3 بطاقات توصيات زمنية (اليوم / هذا الأسبوع / هذا الشهر) -->
+                    </div>
+                </div>
+
+                <!-- أزرار الإجراءات التفاعلية (طباعة، نسخ الملخص، إعادة الاختبار) -->
+                <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 pt-2 no-print">
+                    <button id="print-report-btn" type="button"
+                        class="px-5 py-3.5 rounded-2xl bg-zinc-950 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-950 font-heading font-bold text-sm sm:text-base flex items-center gap-2.5 shadow-md transition-all cursor-pointer">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        <span>طباعة / حفظ كـ PDF</span>
+                    </button>
+
+                    <button id="copy-summary-btn" type="button"
+                        class="px-5 py-3.5 rounded-2xl bg-zinc-700 hover:bg-zinc-600 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-white font-heading font-bold text-sm sm:text-base flex items-center gap-2.5 shadow-md border border-zinc-600/40 dark:border-zinc-700 transition-all cursor-pointer">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        <span>نسخ ملخص النتيجة</span>
+                    </button>
+
+                    <button id="retake-quiz-btn" type="button"
+                        class="px-5 py-3.5 rounded-2xl bg-white hover:bg-zinc-100 dark:bg-zinc-900 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200 border border-zinc-300 dark:border-zinc-700 font-heading font-bold text-sm sm:text-base flex items-center gap-2.5 transition-all cursor-pointer">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        <span>إعادة الاختبار</span>
+                    </button>
+                </div>
+
+                <!-- تنويه مهني وإخلاء مسؤولية -->
+                <div class="p-4 rounded-2xl bg-zinc-100/90 dark:bg-zinc-900/80 border border-zinc-200/80 dark:border-zinc-800 text-center">
+                    <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed max-w-3xl mx-auto">
+                        <strong class="text-zinc-800 dark:text-zinc-200">تنويه مهني:</strong> هذا المقياس مصمم لأغراض التوعية الذاتية والتطوير الشخصي واستكشاف أنماط التوازن النفسي، ولا يُعد بديلاً عن التشخيص الطبي أو الاستشارة النفسية المتخصصة.
+                    </p>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <!-- التذييل (Footer) -->
+    <footer class="relative z-10 py-6 text-center text-xs text-zinc-500 dark:text-zinc-400 border-t border-zinc-200/80 dark:border-zinc-800/80 no-print">
+        <div class="max-w-5xl mx-auto px-4 space-y-1.5">
+            <p>منصة بصيرة للتوازن النفسي — صُمم بعناية لراحتك النفسية</p>
+            <p class="font-heading font-semibold text-zinc-700 dark:text-zinc-300">تصميم وبرمجة نايف الغامدي - ابو روز (C) 2026</p>
+        </div>
+    </footer>
+
+    <!-- إشعار منبثق (Toast Notification) للنسخ والتنبيهات -->
+    <div id="toast-notification" role="status" aria-live="polite"
+        class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 shadow-2xl font-heading font-semibold text-sm opacity-0 pointer-events-none translate-y-4 transition-all duration-300">
+        <i data-lucide="check-circle" class="w-5 h-5 text-zinc-300 dark:text-zinc-700"></i>
+        <span id="toast-message">تم نسخ ملخص النتيجة إلى الحافظة بنجاح!</span>
+    </div>
+
+    <!-- نافذة تأكيد مخصصة عند الرغبة في الخروج أثناء الاختبار (بدلاً من confirm المتصفح) -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+        <div class="bg-white dark:bg-zinc-900 rounded-3xl p-6 max-w-sm w-full shadow-2xl border border-zinc-200 dark:border-zinc-800 animate-fade-in-up">
+            <div class="w-12 h-12 rounded-2xl bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 flex items-center justify-center mb-4">
+                <i data-lucide="alert-circle" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-heading font-bold text-lg text-zinc-950 dark:text-white mb-2">العودة إلى البداية؟</h3>
+            <p class="text-sm text-zinc-600 dark:text-zinc-300 mb-6">سيتم مسح إجاباتك الحالية والبدء من جديد. هل تود المتابعة؟</p>
+            <div class="flex items-center justify-end gap-3">
+                <button id="modal-cancel-btn" type="button" class="px-4 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-heading font-semibold text-sm cursor-pointer">إلغاء</button>
+                <button id="modal-confirm-btn" type="button" class="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-950 font-heading font-bold text-sm cursor-pointer">نعم، ابدأ من جديد</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- المنطق البرمجي الكامل للتطبيق (JavaScript) -->
+    <script>
+        /**
+         * ============================================================================
+         * 1. قاعدة بيانات الأسئلة والمحاور النفسية (12 سؤالاً موزعة على 4 أبعاد)
+         * ============================================================================
+         */
+        const DIMENSIONS = {
+            resilience: {
+                id: 'resilience',
+                name: 'المرونة العاطفية',
+                icon: 'heart-handshake',
+                color: '#18181b',
+                description: 'قدرتك على التكيف مع المتغيرات واستعادة توازنك العاطفي بعد المواقف الصعبة.',
+                strengthText: 'تمتلك قدرة عالية على التعافي من خيبات الأمل والتكيف بمرونة مع الظروف المتغيرة دون الانغلاق على المشاعر السلبية.',
+                growthText: 'تطوير مهارة تقبل المشاعر المؤقتة والنظر إلى التحديات كفرص للتعلم سيعزز من صلابتك النفسية.',
+                recommendation: {
+                    title: 'تمرين إعادة التأطير الإيجابي',
+                    text: 'عند مواجهة موقف محبط، اكتب 3 دروس أو جوانب إيجابية غير مرئية يمكن استخلاصها من التجربة.'
+                }
+            },
+            stress: {
+                id: 'stress',
+                name: 'إدارة الضغوط والتوتر',
+                icon: 'wind',
+                color: '#3f3f46',
+                description: 'مهارتك في الحفاظ على هدوئك الذهني وتنظيم أولوياتك تحت ضغط المهام.',
+                strengthText: 'تتمتع بهدوء ذهني ملحوظ وقدرة على تفكيك الضغوط اليومية والتعامل مع الأزمات بعقلانية واتزان.',
+                growthText: 'تخصيص فترات فصل ذهني يومية وتقنيات تنفس عميق سيساعدك على تفريغ التوتر المتراكم أولاً بأول.',
+                recommendation: {
+                    title: 'قاعدة التنفس 4-7-8 والانفصال الرقمي',
+                    text: 'خصص 15 دقيقة يومياً بعيداً عن الشاشات لممارسة التنفس العميق وتصفية الذهن من ضجيج المهام.'
+                }
+            },
+            awareness: {
+                id: 'awareness',
+                name: 'الوعي الذاتي والثقة',
+                icon: 'compass',
+                color: '#52525b',
+                description: 'فهمك العميق لمشاعرك ودوافعك وقيمك الشخصية واتخاذ قرارات تنسجم مع ذاتك.',
+                strengthText: 'لديك بصيرة داخلية واضحة تجعلك تفهم أسباب انفعالاتك وتثق بقدراتك وقراراتك الشخصية.',
+                growthText: 'ممارسة التدوين اليومي للمشاعر ستعمّق من معرفتك بذاتك وتزيد من وضوح أهدافك وقيمك.',
+                recommendation: {
+                    title: 'دفتر التأمل الذاتي المسائي',
+                    text: 'دوّن قبل النوم شعورين بارزين مررت بهما اليوم، وحدد الموقف الذي أثار كلاً منهما دون إصدار أحكام.'
+                }
+            },
+            social: {
+                id: 'social',
+                name: 'التناغم الاجتماعي',
+                icon: 'users',
+                color: '#71717a',
+                description: 'توازنك في بناء علاقات صحية، والتعاطف مع الآخرين مع وضع حدود شخصية واضحة.',
+                strengthText: 'تنجح في بناء روابط إنسانية دافئة ومتوازنة تجمع بين التعاطف مع الآخرين واحترام حدودك الشخصية.',
+                growthText: 'التدرب على التعبير الحازم واللطيف عن احتياجاتك وحدودك سيمنح علاقاتك مزيداً من الراحة والاستدامة.',
+                recommendation: {
+                    title: 'التواصل الواعي والحدود الصحية',
+                    text: 'تدرّب على قول "لا" بلطف للمهام التي تستنزف طاقتك، وخصص وقتاً نوعياً للاستماع العميق لمن تحب.'
+                }
+            }
+        };
+
+        // الأسئلة الـ 12 (بعضها معكوس التقييم 'reverse: true' لضمان الدقة السيكومترية)
+        const QUESTIONS = [
+            {
+                id: 1,
+                category: 'resilience',
+                text: 'عندما أواجه موقفاً محبطاً أو غير متوقع، أستطيع استعادة هدوئي وتوازني خلال وقت قصير.',
+                reverse: false
+            },
+            {
+                id: 2,
+                category: 'stress',
+                text: 'أشعر بأن ضغوط العمل أو الحياة اليومية تستنزف طاقتي وتجعلني متوتراً معظم الوقت.',
+                reverse: true
+            },
+            {
+                id: 3,
+                category: 'awareness',
+                text: 'أستطيع تسمية مشاعري بدقة وفهم الأسباب الحقيقية وراء تقلبات مزاجي.',
+                reverse: false
+            },
+            {
+                id: 4,
+                category: 'social',
+                text: 'أجد سهولة في وضع حدود صحية مع الآخرين دون الشعور بالذنب المفرط.',
+                reverse: false
+            },
+            {
+                id: 5,
+                category: 'resilience',
+                text: 'أميل إلى اجترار أخطاء الماضي والتفكير فيها لفترات طويلة تعيق تقدمي الحالي.',
+                reverse: true
+            },
+            {
+                id: 6,
+                category: 'stress',
+                text: 'أمتلك عادات أو وسائل صحية أمارسها بانتظام لتفريغ التوتر وتجديد نشاطي الذهني.',
+                reverse: false
+            },
+            {
+                id: 7,
+                category: 'awareness',
+                text: 'أثق بقدرتي على اتخاذ قرارات صائبة تتماشى مع قيمي ومبادئي الشخصية.',
+                reverse: false
+            },
+            {
+                id: 8,
+                category: 'social',
+                text: 'أشعر بالدعم والارتياح في علاقاتي المقربة، وأستطيع التعبير عن احتياجاتي بوضوح.',
+                reverse: false
+            },
+            {
+                id: 9,
+                category: 'resilience',
+                text: 'أتعامل مع التغييرات المفاجئة في خططي بمرونة وأبحث عن بدائل عملية بدلاً من القلق.',
+                reverse: false
+            },
+            {
+                id: 10,
+                category: 'stress',
+                text: 'حتى في الأوقات المزدحمة، أتمكن من تنظيم أولوياتي دون الشعور بالارتباك أو فقدان السيطرة.',
+                reverse: false
+            },
+            {
+                id: 11,
+                category: 'awareness',
+                text: 'أتقبل نقاط ضعفي الإنسانية برحمة ولطف تجاه نفسي دون جلد الذات.',
+                reverse: false
+            },
+            {
+                id: 12,
+                category: 'social',
+                text: 'أستطيع الاستماع للآخرين والتعاطف معهم دون أن أسمح لمشكلاتهم بإغراقي عاطفياً.',
+                reverse: false
+            }
+        ];
+
+        // خيارات مقياس ليكرت الخماسي مع رقم الاختصار (1-5)
+        const LIKERT_OPTIONS = [
+            { keyNum: '1', value: 5, label: 'أوافق بشدة', sub: 'تنطبق عليّ دائماً أو غالباً جداً', icon: 'check-circle-2' },
+            { keyNum: '2', value: 4, label: 'أوافق', sub: 'تنطبق عليّ في معظم الأحيان', icon: 'circle-dot' },
+            { keyNum: '3', value: 3, label: 'محايد / أحياناً', sub: 'تعتمد على الموقف والظروف', icon: 'minus-circle' },
+            { keyNum: '4', value: 2, label: 'لا أوافق', sub: 'نادراً ما تنطبق عليّ', icon: 'circle' },
+            { keyNum: '5', value: 1, label: 'لا أوافق بشدة', sub: 'لا تنطبق عليّ إطلاقاً', icon: 'x-circle' }
+        ];
+
+        /**
+         * ============================================================================
+         * 2. إدارة حالة التطبيق (Application State)
+         * ============================================================================
+         */
+        let state = {
+            userName: '',
+            currentQuestionIndex: 0,
+            answers: new Array(QUESTIONS.length).fill(null),
+            quizActive: false,
+            radarChartInstance: null,
+            lastResultSummary: ''
+        };
+
+        /**
+         * ============================================================================
+         * 3. إدارة الوضع الليلي والنهاري (Dark / Light Theme Manager)
+         * ============================================================================
+         */
+        const htmlEl = document.documentElement;
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeLabel = document.getElementById('theme-label');
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem('baseera_theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                htmlEl.classList.add('dark');
+                themeLabel.textContent = 'الوضع النهاري';
+            } else {
+                htmlEl.classList.remove('dark');
+                themeLabel.textContent = 'الوضع الليلي';
+            }
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            const isDark = htmlEl.classList.toggle('dark');
+            localStorage.setItem('baseera_theme', isDark ? 'dark' : 'light');
+            themeLabel.textContent = isDark ? 'الوضع النهاري' : 'الوضع الليلي';
+            
+            // تحديث ألوان الرسم البياني الراداري إذا كان معروضاً
+            if (state.radarChartInstance) {
+                updateRadarChartTheme(isDark);
+            }
+        });
+
+        /**
+         * ============================================================================
+         * 4. التنقل بين الشاشات وعرض الأسئلة (Quiz Flow & Rendering)
+         * ============================================================================
+         */
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const analyzingScreen = document.getElementById('analyzing-screen');
+        const resultScreen = document.getElementById('result-screen');
+
+        const startQuizBtn = document.getElementById('start-quiz-btn');
+        const userNameInput = document.getElementById('user-name-input');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const nextBtnText = document.getElementById('next-btn-text');
+        const nextBtnIcon = document.getElementById('next-btn-icon');
+
+        startQuizBtn.addEventListener('click', () => {
+            state.userName = userNameInput.value.trim();
+            state.currentQuestionIndex = 0;
+            state.answers = new Array(QUESTIONS.length).fill(null);
+            state.quizActive = true;
+
+            welcomeScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            quizScreen.classList.add('animate-fade-in-up');
+
+            renderQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        function renderQuestion() {
+            const idx = state.currentQuestionIndex;
+            const question = QUESTIONS[idx];
+            const categoryInfo = DIMENSIONS[question.category];
+            const selectedValue = state.answers[idx];
+
+            // تحديث شريط التقدم والعداد
+            const qNum = idx + 1;
+            const total = QUESTIONS.length;
+            const percent = Math.round((qNum / total) * 100);
+
+            document.getElementById('current-q-num').textContent = qNum;
+            document.getElementById('total-q-num').textContent = total;
+            document.getElementById('progress-percentage').textContent = `${percent}%`;
+            document.getElementById('progress-bar-fill').style.width = `${percent}%`;
+
+            // تحديث شارة المحور النفسي
+            const badgeEl = document.getElementById('question-category-badge');
+            badgeEl.innerHTML = `<i data-lucide="${categoryInfo.icon}" class="w-3.5 h-3.5"></i><span>${categoryInfo.name}</span>`;
+
+            // تحديث نص السؤال مع حركة سلسة
+            const qContainer = document.getElementById('question-container');
+            qContainer.style.opacity = '0';
+            qContainer.style.transform = 'translateX(-8px)';
+
+            setTimeout(() => {
+                document.getElementById('question-text').textContent = question.text;
+                renderOptions(selectedValue);
+                
+                qContainer.style.opacity = '1';
+                qContainer.style.transform = 'translateX(0)';
+                lucide.createIcons();
+            }, 120);
+
+            // تحديث حالة أزرار السابق والتالي
+            prevBtn.disabled = idx === 0;
+            nextBtn.disabled = selectedValue === null;
+
+            if (idx === total - 1) {
+                nextBtnText.textContent = 'عرض النتيجة النهائية';
+                nextBtnIcon.setAttribute('data-lucide', 'sparkles');
+            } else {
+                nextBtnText.textContent = 'التالي';
+                nextBtnIcon.setAttribute('data-lucide', 'arrow-left');
+            }
+
+            renderDotsIndicator();
+            lucide.createIcons();
+        }
+
+        function renderOptions(selectedValue) {
+            const optionsList = document.getElementById('options-list');
+            optionsList.innerHTML = '';
+
+            LIKERT_OPTIONS.forEach((opt) => {
+                const isSelected = selectedValue === opt.value;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.setAttribute('role', 'radio');
+                btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+                
+                btn.className = `option-card w-full text-right p-3.5 sm:px-5 sm:py-4 rounded-2xl border-2 flex items-center justify-between gap-3 sm:gap-4 cursor-pointer group ${
+                    isSelected
+                        ? 'border-zinc-900 dark:border-white bg-zinc-100/95 dark:bg-zinc-800 shadow-md shadow-zinc-900/10 dark:shadow-black/30'
+                        : 'border-zinc-200/90 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-800/40 hover:border-zinc-400 dark:hover:border-zinc-600 hover:bg-white dark:hover:bg-zinc-800/80 hover:shadow-sm'
+                }`;
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3 sm:gap-3.5">
+                        <span class="kbd-badge w-7 h-7 rounded-xl text-xs font-extrabold flex items-center justify-center border transition-colors flex-shrink-0 ${
+                            isSelected
+                                ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 border-zinc-900 dark:border-white'
+                                : 'bg-white dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400 border-zinc-300 dark:border-zinc-700 group-hover:border-zinc-500 group-hover:text-zinc-800 dark:group-hover:text-zinc-200'
+                        }">${opt.keyNum}</span>
+                        <div>
+                            <div class="font-heading font-bold text-sm sm:text-lg ${
+                                isSelected ? 'text-zinc-950 dark:text-white' : 'text-zinc-800 dark:text-zinc-100'
+                            }">${opt.label}</div>
+                            <div class="text-xs text-zinc-500 dark:text-zinc-400">${opt.sub}</div>
+                        </div>
+                    </div>
+                    <i data-lucide="${opt.icon}" class="w-5 h-5 flex-shrink-0 transition-transform duration-200 group-hover:scale-110 ${
+                        isSelected ? 'text-zinc-900 dark:text-white' : 'text-zinc-400 dark:text-zinc-600 group-hover:text-zinc-700 dark:group-hover:text-zinc-300'
+                    }"></i>
+                `;
+
+                btn.addEventListener('click', () => handleSelectOption(opt.value));
+                optionsList.appendChild(btn);
+            });
+        }
+
+        function handleSelectOption(value) {
+            state.answers[state.currentQuestionIndex] = value;
+            renderOptions(value);
+            renderDotsIndicator();
+            lucide.createIcons();
+            nextBtn.disabled = false;
+
+            // انتقال تلقائي سلس للسؤال التالي (ما عدا السؤال الأخير لإعطاء المستخدم فرصة المراجعة)
+            if (state.currentQuestionIndex < QUESTIONS.length - 1) {
+                setTimeout(() => {
+                    if (state.answers[state.currentQuestionIndex] !== null) {
+                        goToNextQuestion();
+                    }
+                }, 320);
+            }
+        }
+
+        // دعم اختصارات لوحة المفاتيح (1-5 للاختيار، والأسهم اليمنى/اليسرى للتنقل)
+        document.addEventListener('keydown', (e) => {
+            if (!state.quizActive || quizScreen.classList.contains('hidden')) return;
+            const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+            if (activeTag === 'input' || activeTag === 'textarea') return;
+
+            const matchedOption = LIKERT_OPTIONS.find(opt => opt.keyNum === e.key);
+            if (matchedOption) {
+                e.preventDefault();
+                handleSelectOption(matchedOption.value);
+                return;
+            }
+
+            if (e.key === 'ArrowLeft' && !nextBtn.disabled) {
+                e.preventDefault();
+                goToNextQuestion();
+            } else if (e.key === 'ArrowRight' && !prevBtn.disabled) {
+                e.preventDefault();
+                prevBtn.click();
+            }
+        });
+
+        function renderDotsIndicator() {
+            const container = document.getElementById('dots-indicator');
+            container.innerHTML = '';
+            QUESTIONS.forEach((_, idx) => {
+                const dot = document.createElement('span');
+                const isCurrent = idx === state.currentQuestionIndex;
+                const isAnswered = state.answers[idx] !== null;
+                dot.className = `h-2 rounded-full transition-all duration-300 ${
+                    isCurrent
+                        ? 'w-6 bg-zinc-900 dark:bg-white'
+                        : isAnswered
+                        ? 'w-2 bg-zinc-500 dark:bg-zinc-500'
+                        : 'w-2 bg-zinc-200 dark:bg-zinc-700'
+                }`;
+                container.appendChild(dot);
+            });
+        }
+
+        function goToNextQuestion() {
+            if (state.answers[state.currentQuestionIndex] === null) return;
+
+            if (state.currentQuestionIndex < QUESTIONS.length - 1) {
+                state.currentQuestionIndex++;
+                renderQuestion();
+            } else {
+                finishQuizAndAnalyze();
+            }
+        }
+
+        prevBtn.addEventListener('click', () => {
+            if (state.currentQuestionIndex > 0) {
+                state.currentQuestionIndex--;
+                renderQuestion();
+            }
+        });
+
+        nextBtn.addEventListener('click', goToNextQuestion);
+
+        /**
+         * ============================================================================
+         * 5. حساب النتائج وبناء لوحة التحليل الاحترافية (Scoring & Results)
+         * ============================================================================
+         */
+        function finishQuizAndAnalyze() {
+            state.quizActive = false;
+            quizScreen.classList.add('hidden');
+            analyzingScreen.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            const step2 = document.getElementById('step-2');
+            const step3 = document.getElementById('step-3');
+            const stepText = document.getElementById('analyzing-step-text');
+
+            // إعادة ضبط حالة الخطوات
+            step2.className = 'flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-100/70 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 transition-all';
+            step2.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 flex-shrink-0 animate-spin text-brand-500"></i><span>تحديد النمط النفسي وبصمة المحاور</span>`;
+            step3.className = 'flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-100/70 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 transition-all';
+            step3.innerHTML = `<i data-lucide="circle-dashed" class="w-4 h-4 flex-shrink-0"></i><span>صياغة خطة العمل والتوصيات المخصصة</span>`;
+            stepText.textContent = 'حساب درجات المحاور النفسية الأربعة...';
+            lucide.createIcons();
+
+            setTimeout(() => {
+                step2.className = 'flex items-center gap-2.5 p-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-800/80 text-zinc-900 dark:text-zinc-100 font-semibold transition-all';
+                step2.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 flex-shrink-0"></i><span>تم تحديد النمط النفسي وبصمة المحاور</span>`;
+                step3.className = 'flex items-center gap-2.5 p-2.5 rounded-xl bg-zinc-200/70 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 font-medium transition-all';
+                step3.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 flex-shrink-0 animate-spin"></i><span>صياغة خطة العمل والتوصيات المخصصة</span>`;
+                stepText.textContent = 'بناء التوصيات والخطوات العملية لك...';
+                lucide.createIcons();
+            }, 450);
+
+            setTimeout(() => {
+                step3.className = 'flex items-center gap-2.5 p-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-800/80 text-zinc-900 dark:text-zinc-100 font-semibold transition-all';
+                step3.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 flex-shrink-0"></i><span>اكتملت الخطة التحليلية بنجاح</span>`;
+                lucide.createIcons();
+            }, 900);
+
+            // إظهار لوحة النتائج بعد اكتمال الخطوات المرئية
+            setTimeout(() => {
+                analyzingScreen.classList.add('hidden');
+                const results = calculateScores();
+                renderResultsDashboard(results);
+                resultScreen.classList.remove('hidden');
+                lucide.createIcons();
+            }, 1250);
+        }
+
+        function calculateScores() {
+            const rawTotals = { resilience: 0, stress: 0, awareness: 0, social: 0 };
+            const counts = { resilience: 0, stress: 0, awareness: 0, social: 0 };
+
+            QUESTIONS.forEach((q, idx) => {
+                let ans = state.answers[idx] || 3;
+                // عكس الدرجة للأسئلة السلبية (6 - ans)
+                if (q.reverse) {
+                    ans = 6 - ans;
+                }
+                rawTotals[q.category] += ans;
+                counts[q.category] += 1;
+            });
+
+            // تحويل الدرجات إلى نسب مئوية (من 20% كحد أدنى إلى 100% كحد أقصى)
+            const percentages = {};
+            let sumPercentages = 0;
+
+            Object.keys(DIMENSIONS).forEach((key) => {
+                const maxScore = counts[key] * 5;
+                const pct = Math.round((rawTotals[key] / maxScore) * 100);
+                percentages[key] = pct;
+                sumPercentages += pct;
+            });
+
+            const overallScore = Math.round(sumPercentages / Object.keys(DIMENSIONS).length);
+
+            // ترتيب المحاور من الأعلى إلى الأدنى
+            const sortedDims = Object.keys(DIMENSIONS)
+                .map((key) => ({ ...DIMENSIONS[key], score: percentages[key] }))
+                .sort((a, b) => b.score - a.score);
+
+            return {
+                overallScore,
+                percentages,
+                sortedDims,
+                topDim: sortedDims[0],
+                secondDim: sortedDims[1],
+                lowestDim: sortedDims[sortedDims.length - 1],
+                secondLowestDim: sortedDims[sortedDims.length - 2]
+            };
+        }
+
+        function getArchetypeProfile(overallScore) {
+            if (overallScore >= 82) {
+                return {
+                    title: 'المتزن المرن (قائد الذات)',
+                    tag: 'توازن نفسي مرتفع جداً',
+                    description: 'تتمتع بنضج عاطفي لافت وقدرة عالية على الحفاظ على هدوئك الداخلي وسط العواصف. تعرف حدودك جيداً، وتتعامل مع الضغوط كمعطيات قابلة للإدارة لا كتهديدات، مما يجعلك مصدر طمأنينة لنفسك ولمن حولك.'
+                };
+            } else if (overallScore >= 65) {
+                return {
+                    title: 'المفكر المتناغم (الساعي للنمو)',
+                    tag: 'توازن نفسي جيد ومستقر',
+                    description: 'تمتلك أساساً نفسياً متيناً ووعياً جيداً بمشاعرك وعلاقاتك. تنجح في تجاوز معظم التحديات اليومية بكفاءة، ومع تعزيز بعض عادات التفريغ الذهني ستصل إلى مستويات أعلى من الصفاء والاستقرار.'
+                };
+            } else if (overallScore >= 48) {
+                return {
+                    title: 'المتأمل الحذر (في مرحلة إعادة التوازن)',
+                    tag: 'توازن نفسي متوسط',
+                    description: 'تبذل مجهوداً كبيراً للتكيف مع متطلبات الحياة، لكن الضغوط المتراكمة قد تستهلك طاقتك العاطفية أحياناً. لديك بذور وعي ممتازة تحتاج فقط إلى مساحة أكبر من الراحة والرفق بالذات.'
+                };
+            } else {
+                return {
+                    title: 'المُرهَق الباحث عن السكينة',
+                    tag: 'يحتاج إلى رعاية وهدوء',
+                    description: 'يبدو أنك تمر بفترة تتسم بارتفاع الأعباء النفسية والذهنية، مما قد يجعلك تشعر بالإجهاد السريع. تذكّر أن الاعتراف بالتعب هو أول خطوة شجاعة نحو التعافي وإعادة شحن طاقتك الداخلية.'
+                };
+            }
+        }
+
+        function renderResultsDashboard(results) {
+            // 1. التحية الشخصية والتاريخ
+            const greetingEl = document.getElementById('result-greeting');
+            if (state.userName) {
+                greetingEl.innerHTML = `مرحباً <span class="underline decoration-zinc-400 dark:decoration-zinc-600 underline-offset-4 text-zinc-800 dark:text-zinc-200">${escapeHTML(state.userName)}</span>، إليك خريطتك النفسية`;
+            } else {
+                greetingEl.textContent = 'إليك تقرير توازنك النفسي الشامل';
+            }
+
+            const now = new Date();
+            document.getElementById('result-date').textContent = now.toLocaleDateString('ar-SA', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+
+            // 2. تحريك العداد الرقمي والحلقة الدائرية (SVG Gauge)
+            const archetype = getArchetypeProfile(results.overallScore);
+            document.getElementById('overall-level-tag').textContent = archetype.tag;
+            document.getElementById('archetype-title').textContent = archetype.title;
+            document.getElementById('archetype-description').textContent = archetype.description;
+
+            document.getElementById('top-dimension-name').textContent = `${results.topDim.name} (${results.topDim.score}%)`;
+            document.getElementById('growth-dimension-name').textContent = `${results.lowestDim.name} (${results.lowestDim.score}%)`;
+
+            animateScoreGauge(results.overallScore);
+
+            // 3. عرض أشرطة التقدم التفصيلية للمحاور الأربعة
+            renderDimensionsBreakdown(results.sortedDims);
+
+            // 4. رسم المخطط الراداري (Radar Chart)
+            renderRadarChart(results.percentages);
+
+            // 5. نقاط القوة وفرص التطوير والتوصيات العملية
+            renderInsightsAndRecommendations(results);
+
+            // 6. تجهيز نص الملخص للنسخ
+            state.lastResultSummary = `📊 نتيجة مقياس التوازن النفسي (منصة بصيرة)\n` +
+                (state.userName ? `الاسم: ${state.userName}\n` : '') +
+                `• المؤشر العام للتوازن: ${results.overallScore}%\n` +
+                `• النمط السائد: ${archetype.title}\n` +
+                `• المرونة العاطفية: ${results.percentages.resilience}%\n` +
+                `• إدارة الضغوط: ${results.percentages.stress}%\n` +
+                `• الوعي الذاتي: ${results.percentages.awareness}%\n` +
+                `• التناغم الاجتماعي: ${results.percentages.social}%`;
+        }
+
+        function animateScoreGauge(targetScore) {
+            const scoreEl = document.getElementById('overall-score-value');
+            const circle = document.getElementById('score-ring-progress');
+            const circumference = 2 * Math.PI * 52; // 326.72
+            const offset = circumference - (targetScore / 100) * circumference;
+
+            // إعادة ضبط البداية
+            circle.style.strokeDashoffset = circumference;
+            setTimeout(() => {
+                circle.style.strokeDashoffset = offset;
+            }, 100);
+
+            // عداد رقمي متصاعد
+            let current = 0;
+            const stepTime = Math.max(15, Math.floor(1200 / (targetScore || 1)));
+            const timer = setInterval(() => {
+                current += 1;
+                if (current >= targetScore) {
+                    current = targetScore;
+                    clearInterval(timer);
+                }
+                scoreEl.textContent = current;
+            }, stepTime);
+        }
+
+        function renderDimensionsBreakdown(sortedDims) {
+            const container = document.getElementById('dimensions-breakdown-list');
+            container.innerHTML = '';
+
+            sortedDims.forEach((dim, index) => {
+                const levelLabel = dim.score >= 80 ? 'ممتاز' : dim.score >= 60 ? 'جيد جداً' : dim.score >= 45 ? 'متوسط' : 'يحتاج تعزيز';
+                const insightText = dim.score >= 65 ? dim.strengthText : dim.growthText;
+                const isFirstExpanded = index === 0;
+                const isDark = htmlEl.classList.contains('dark');
+                const barTone = isDark
+                    ? `rgba(255, 255, 255, ${Math.max(0.45, dim.score / 100)})`
+                    : dim.color;
+
+                const item = document.createElement('div');
+                item.className = 'rounded-2xl bg-zinc-50/90 dark:bg-zinc-800/55 border border-zinc-200/80 dark:border-zinc-700/70 overflow-hidden transition-all';
+                item.innerHTML = `
+                    <button type="button" aria-expanded="${isFirstExpanded}"
+                        class="w-full text-right p-3.5 sm:p-4 hover:bg-white/80 dark:hover:bg-zinc-800/90 transition-colors cursor-pointer">
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-xl flex items-center justify-center bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 shadow-sm flex-shrink-0">
+                                    <i data-lucide="${dim.icon}" class="w-4 h-4"></i>
+                                </span>
+                                <div>
+                                    <div class="font-heading font-bold text-sm sm:text-base text-zinc-950 dark:text-white flex items-center gap-2">
+                                        <span>${dim.name}</span>
+                                        <i data-lucide="chevron-down" class="w-4 h-4 text-zinc-400 transition-transform duration-200 chevron-icon ${isFirstExpanded ? 'rotate-180' : ''}"></i>
+                                    </div>
+                                    <div class="text-[11px] text-zinc-500 dark:text-zinc-400">${dim.description}</div>
+                                </div>
+                            </div>
+                            <div class="text-left flex-shrink-0">
+                                <span class="font-heading font-extrabold text-lg text-zinc-950 dark:text-white">${dim.score}%</span>
+                                <span class="block text-[10px] font-bold text-zinc-500 dark:text-zinc-400">${levelLabel}</span>
+                            </div>
+                        </div>
+                        <div class="w-full h-2.5 bg-zinc-200/90 dark:bg-zinc-700 rounded-full overflow-hidden">
+                            <div class="h-full rounded-full transition-all duration-1000 ease-out" style="width: ${dim.score}%; background-color: ${barTone}"></div>
+                        </div>
+                    </button>
+                    <div class="dimension-details-panel px-4 pb-3.5 pt-2.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 border-t border-zinc-200/70 dark:border-zinc-700/70 bg-white/70 dark:bg-zinc-900/50 ${isFirstExpanded ? '' : 'hidden'}">
+                        <div class="flex items-start gap-2">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-zinc-700 dark:text-zinc-300 flex-shrink-0 mt-0.5"></i>
+                            <span>${insightText}</span>
+                        </div>
+                    </div>
+                `;
+
+                const triggerBtn = item.querySelector('button');
+                const panel = item.querySelector('.dimension-details-panel');
+                const chevron = item.querySelector('.chevron-icon');
+
+                triggerBtn.addEventListener('click', () => {
+                    const isOpen = !panel.classList.contains('hidden');
+                    panel.classList.toggle('hidden');
+                    chevron.classList.toggle('rotate-180', !isOpen);
+                    triggerBtn.setAttribute('aria-expanded', String(!isOpen));
+                });
+
+                container.appendChild(item);
+            });
+        }
+
+        function renderRadarChart(percentages) {
+            const ctx = document.getElementById('dimensions-radar-chart').getContext('2d');
+            if (state.radarChartInstance) {
+                state.radarChartInstance.destroy();
+            }
+
+            const isDark = htmlEl.classList.contains('dark');
+            const gridColor = isDark ? 'rgba(255, 255, 255, 0.14)' : 'rgba(24, 24, 27, 0.14)';
+            const labelColor = isDark ? '#f4f4f5' : '#18181b';
+            const strokeColor = isDark ? '#ffffff' : '#18181b';
+            const fillColor = isDark ? 'rgba(255, 255, 255, 0.18)' : 'rgba(24, 24, 27, 0.15)';
+
+            state.radarChartInstance = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: [
+                        'المرونة العاطفية',
+                        'إدارة الضغوط',
+                        'الوعي الذاتي',
+                        'التناغم الاجتماعي'
+                    ],
+                    datasets: [{
+                        label: 'مستوى التوازن (%)',
+                        data: [
+                            percentages.resilience,
+                            percentages.stress,
+                            percentages.awareness,
+                            percentages.social
+                        ],
+                        backgroundColor: fillColor,
+                        borderColor: strokeColor,
+                        borderWidth: 2.5,
+                        pointBackgroundColor: strokeColor,
+                        pointBorderColor: isDark ? '#18181b' : '#ffffff',
+                        pointHoverBackgroundColor: isDark ? '#d4d4d8' : '#52525b',
+                        pointRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            min: 0,
+                            max: 100,
+                            ticks: {
+                                stepSize: 25,
+                                display: false
+                            },
+                            grid: {
+                                color: gridColor
+                            },
+                            angleLines: {
+                                color: gridColor
+                            },
+                            pointLabels: {
+                                color: labelColor,
+                                font: {
+                                    family: 'Cairo, sans-serif',
+                                    size: 12,
+                                    weight: '700'
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            rtl: true,
+                            textDirection: 'rtl',
+                            titleFont: { family: 'Cairo, sans-serif' },
+                            bodyFont: { family: 'Tajawal, sans-serif' },
+                            callbacks: {
+                                label: (context) => ` الدرجة: ${context.raw}%`
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateRadarChartTheme(isDark) {
+            if (!state.radarChartInstance) return;
+            const gridColor = isDark ? 'rgba(255, 255, 255, 0.14)' : 'rgba(24, 24, 27, 0.14)';
+            const labelColor = isDark ? '#f4f4f5' : '#18181b';
+            const strokeColor = isDark ? '#ffffff' : '#18181b';
+            const fillColor = isDark ? 'rgba(255, 255, 255, 0.18)' : 'rgba(24, 24, 27, 0.15)';
+
+            state.radarChartInstance.options.scales.r.grid.color = gridColor;
+            state.radarChartInstance.options.scales.r.angleLines.color = gridColor;
+            state.radarChartInstance.options.scales.r.pointLabels.color = labelColor;
+            const dataset = state.radarChartInstance.data.datasets[0];
+            dataset.borderColor = strokeColor;
+            dataset.backgroundColor = fillColor;
+            dataset.pointBackgroundColor = strokeColor;
+            dataset.pointBorderColor = isDark ? '#18181b' : '#ffffff';
+            state.radarChartInstance.update();
+        }
+
+        function renderInsightsAndRecommendations(results) {
+            // نقاط القوة (بناءً على أعلى محورين)
+            const strengthsList = document.getElementById('strengths-list');
+            strengthsList.innerHTML = `
+                <li class="flex items-start gap-2.5">
+                    <i data-lucide="check" class="w-5 h-5 text-zinc-900 dark:text-white flex-shrink-0 mt-0.5"></i>
+                    <span><strong class="text-zinc-900 dark:text-zinc-100">${results.topDim.name}:</strong> ${results.topDim.strengthText}</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                    <i data-lucide="check" class="w-5 h-5 text-zinc-900 dark:text-white flex-shrink-0 mt-0.5"></i>
+                    <span><strong class="text-zinc-900 dark:text-zinc-100">${results.secondDim.name}:</strong> ${results.secondDim.strengthText}</span>
+                </li>
+            `;
+
+            // فرص التطوير (بناءً على أدنى محورين)
+            const growthList = document.getElementById('growth-list');
+            growthList.innerHTML = `
+                <li class="flex items-start gap-2.5">
+                    <i data-lucide="arrow-up-left" class="w-5 h-5 text-zinc-700 dark:text-zinc-300 flex-shrink-0 mt-0.5"></i>
+                    <span><strong class="text-zinc-900 dark:text-zinc-100">تعزيز ${results.lowestDim.name}:</strong> ${results.lowestDim.growthText}</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                    <i data-lucide="arrow-up-left" class="w-5 h-5 text-zinc-700 dark:text-zinc-300 flex-shrink-0 mt-0.5"></i>
+                    <span><strong class="text-zinc-900 dark:text-zinc-100">تطوير ${results.secondLowestDim.name}:</strong> ${results.secondLowestDim.growthText}</span>
+                </li>
+            `;
+
+            // خطة العمل الزمنية (اليوم / هذا الأسبوع / هذا الشهر)
+            const recsGrid = document.getElementById('recommendations-grid');
+            const timeframes = [
+                { badge: 'اليوم — خطوة فورية', icon: 'sun', accent: 'text-zinc-900 dark:text-zinc-100 bg-zinc-200/90 dark:bg-zinc-700', rec: results.lowestDim.recommendation },
+                { badge: 'هذا الأسبوع — بناء عادة', icon: 'calendar-days', accent: 'text-zinc-800 dark:text-zinc-200 bg-zinc-100 dark:bg-zinc-800 border border-zinc-300/80 dark:border-zinc-700', rec: results.secondLowestDim.recommendation },
+                { badge: 'هذا الشهر — استدامة وتعميق', icon: 'compass', accent: 'text-white dark:text-zinc-950 bg-zinc-900 dark:bg-white', rec: results.topDim.recommendation }
+            ];
+
+            recsGrid.innerHTML = timeframes.map((item) => `
+                <div class="p-4 sm:p-5 rounded-2xl bg-white/95 dark:bg-zinc-800/85 border border-zinc-200/80 dark:border-zinc-700/80 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold mb-3 ${item.accent}">
+                            <i data-lucide="${item.icon}" class="w-3.5 h-3.5"></i>
+                            <span>${item.badge}</span>
+                        </div>
+                        <h4 class="font-heading font-bold text-sm sm:text-base text-zinc-950 dark:text-white mb-1.5">${item.rec.title}</h4>
+                        <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">${item.rec.text}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /**
+         * ============================================================================
+         * 6. الإجراءات الإضافية: الطباعة، النسخ، الإعادة، وتأكيد الخروج
+         * ============================================================================
+         */
+        document.getElementById('print-report-btn').addEventListener('click', () => {
+            window.print();
+        });
+
+        document.getElementById('copy-summary-btn').addEventListener('click', () => {
+            copyTextToClipboard(state.lastResultSummary);
+        });
+
+        document.getElementById('retake-quiz-btn').addEventListener('click', () => {
+            resetToWelcome();
+        });
+
+        function copyTextToClipboard(text) {
+            // استخدام execCommand لضمان التوافق التام داخل الإطارات المضمنة (iFrames) والمتصفحات
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('تم نسخ ملخص نتيجتك إلى الحافظة بنجاح!');
+            } catch (err) {
+                showToast('تعذر النسخ تلقائياً، يمكنك طباعة التقرير.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+            }, 3200);
+        }
+
+        // نافذة التأكيد عند النقر على الشعار أثناء الاختبار
+        const confirmModal = document.getElementById('confirm-modal');
+        function confirmResetIfActive() {
+            if (state.quizActive && state.answers.some(a => a !== null)) {
+                confirmModal.classList.remove('hidden');
+                confirmModal.classList.add('flex');
+            } else {
+                resetToWelcome();
+            }
+        }
+
+        document.getElementById('modal-cancel-btn').addEventListener('click', () => {
+            confirmModal.classList.add('hidden');
+            confirmModal.classList.remove('flex');
+        });
+
+        document.getElementById('modal-confirm-btn').addEventListener('click', () => {
+            confirmModal.classList.add('hidden');
+            confirmModal.classList.remove('flex');
+            resetToWelcome();
+        });
+
+        function resetToWelcome() {
+            state.quizActive = false;
+            state.currentQuestionIndex = 0;
+            state.answers = new Array(QUESTIONS.length).fill(null);
+            
+            quizScreen.classList.add('hidden');
+            analyzingScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            welcomeScreen.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // دالة حماية النصوص المدخلة من المستخدم (XSS Prevention)
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // التهيئة الأولية عند تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
